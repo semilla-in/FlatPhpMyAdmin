@@ -22,7 +22,8 @@ FlatPhpMyAdmin es una extensión para Chrome, Edge y Firefox. Rediseña phpMyAdm
 </p>
 
 <p align="center">
-  <a href="NOVEDADES.md"><b>Novedades de cada versión</b></a> · <a href="https://github.com/semilla-in/FlatPhpMyAdmin/releases">Versiones anteriores</a>
+  <a href="NOVEDADES.md"><img src="docs/enlace_novedades.png" alt="Novedades de cada versión" width="320"></a>
+  <a href="https://github.com/semilla-in/FlatPhpMyAdmin/releases"><img src="docs/enlace_versiones.png" alt="Versiones anteriores" width="320"></a>
 </p>
 
 ## Características
@@ -90,7 +91,7 @@ La extensión no envía datos a ningún lugar. Tus preferencias se guardan solo 
 
 ## Desarrollo
 
-El código está en `extension/` y no necesita compilarse: Chrome y Edge pueden cargar esa carpeta directamente. `python tools/empaquetar.py` crea en `dist/` los ZIP de cada navegador.
+El código está en `extension/` y no necesita compilarse: Chrome y Edge pueden cargar esa carpeta directamente.
 
 ## Créditos y licencia
 
@@ -98,7 +99,9 @@ FlatPhpMyAdmin se distribuye con [licencia MIT](LICENSE), © 2018-2026 semilla.i
 
 Los iconos de la interfaz son de [Bootstrap Icons](https://github.com/twbs/icons), © 2019-2024 The Bootstrap Authors, con [licencia MIT](extension/icons-LICENSE.txt).
 
-Es un proyecto independiente, sin relación con el equipo de phpMyAdmin.
+Los logos de Chrome, Edge y Firefox son marcas de Google, Microsoft y Mozilla. Aquí solo indican con qué navegadores funciona la extensión.
+
+Es un proyecto independiente, sin relación con esas empresas ni con el equipo de phpMyAdmin.
 
 ---
 <p align="center">
