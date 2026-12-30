@@ -1,0 +1,2 @@
+# Los ZIP se crean con tools/empaquetar.py y se publican en Releases
+dist/

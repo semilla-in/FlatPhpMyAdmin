@@ -1,0 +1,446 @@
+/*
+ * FlatPhpMyAdmin: rediseño de phpMyAdmin 5.2 (tema pmahomme).
+ *
+ * El color significa algo y sale del logotipo de phpMyAdmin:
+ *   violáceo (--action, --link) = se puede hacer clic
+ *   naranja  (--here)           = estás aquí: pestaña, tabla y filas elegidas
+ *   rojo     (--error)          = borra datos o algo falló
+ *
+ * Solo se aplica cuando content.js reconoce phpMyAdmin y no afecta la impresión.
+ * El tema claro cambia únicamente variables; lo demás es común a los dos.
+ * El prefijo html[data-flatpma] ya gana a los estilos de phpMyAdmin: !important se
+ * reserva para lo que phpMyAdmin también marca así. No se usa @layer porque un
+ * estilo en capa pierde siempre contra los de la página, que no están en capas.
+ */
+@media screen {
+html[data-flatpma] {
+  /* Superficies, de la más profunda a la más cercana */
+  --hue: 272;
+  --ink: oklch(.215 .018 var(--hue));
+  --page: oklch(.265 .019 var(--hue));
+  --panel: oklch(.31 .021 var(--hue));
+  --control: oklch(.385 .028 var(--hue));
+  --line: oklch(.47 .028 var(--hue));
+
+  /* Texto */
+  --strong: oklch(.97 .006 var(--hue));
+  --text: oklch(.89 .012 var(--hue));
+  --muted: oklch(.77 .02 var(--hue));
+  --soft: oklch(.77 .02 var(--hue));
+
+  /* Significados */
+  --action: oklch(.52 .135 var(--hue));
+  --action-hover: oklch(.55 .14 var(--hue));
+  --link: oklch(.81 .085 var(--hue));
+  --here: oklch(.79 .155 68);
+  --ok: oklch(.82 .12 150);
+  --error: oklch(.82 .1 22);
+  --ok-bg: color-mix(in oklab, var(--panel), var(--ok) 14%);
+  --error-bg: color-mix(in oklab, var(--panel), var(--error) 18%);
+  --notice-bg: color-mix(in oklab, var(--panel), var(--here) 16%);
+  --info-bg: color-mix(in oklab, var(--panel), var(--link) 14%);
+  --row-hover: color-mix(in oklab, var(--panel), var(--link) 13%);
+  --row-marked: color-mix(in oklab, var(--panel), var(--here) 24%);
+
+  --on-color: oklch(.98 .005 var(--hue)); /* texto sobre --action y sobre el color del servidor */
+  --shade: .5;  /* fuerza de las sombras */
+  --invert: 1;  /* imágenes de phpMyAdmin dibujadas para fondo claro */
+
+  /* Sintaxis SQL */
+  --sql-keyword: #7cc4ff;
+  --sql-comment: #a3ad8a;
+  --sql-string: #a5d98f;
+  --sql-operator: #e6a5e0;
+  --sql-builtin: #ffb454;
+  --sql-variable: #ffc66b;
+  --sql-type: #a9b8ff;
+  --sql-number: #6fd6c8;
+
+  /* Forma: cuanto más grande la pieza, mayor el radio */
+  --r-control: 6px;
+  --r-panel: 10px;
+  --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mono: "Cascadia Code", ui-monospace, Consolas, Menlo, monospace;
+
+  color-scheme: dark;
+  accent-color: var(--here);
+  scrollbar-color: var(--line) var(--ink);
+
+  /* Tema claro: la hoja es gris violáceo y lo que se usa va en blanco encima */
+  &[data-flatpma="light"] {
+    color-scheme: light;
+    --ink: oklch(.995 .002 var(--hue));
+    --page: oklch(.95 .009 var(--hue));
+    --panel: oklch(.98 .004 var(--hue));
+    --control: oklch(.905 .016 var(--hue));
+    --line: oklch(.79 .024 var(--hue));
+    --strong: oklch(.22 .025 var(--hue));
+    --text: oklch(.32 .022 var(--hue));
+    --muted: oklch(.46 .025 var(--hue));
+    --soft: oklch(.45 .025 var(--hue));
+    --action-hover: oklch(.46 .14 var(--hue));
+    --link: oklch(.45 .15 var(--hue));
+    --here: oklch(.51 .13 55);
+    --ok: oklch(.46 .11 150);
+    --error: oklch(.49 .17 25);
+    --row-marked: oklch(.92 .06 75);
+    --shade: .2;
+    --invert: 0;
+    --sql-keyword: oklch(.46 .15 250);
+    --sql-comment: oklch(.47 .04 120);
+    --sql-string: oklch(.46 .12 145);
+    --sql-operator: oklch(.47 .17 325);
+    --sql-builtin: oklch(.48 .12 55);
+    --sql-variable: oklch(.48 .1 75);
+    --sql-type: oklch(.45 .16 285);
+    --sql-number: oklch(.46 .09 195);
+  }
+
+  body {
+    color: var(--text);
+    background: var(--page);
+    font: 400 .875rem/1.5 var(--sans);
+  }
+
+  /* ---------- Texto y enlaces ---------- */
+  a { color: var(--link); }
+  a:hover { color: var(--strong); }
+  h1, h2, h3, h4, h5, .h1, .h2, .h3, .h4 { color: var(--strong); font-weight: 600; text-shadow: none; text-wrap: balance; }
+  kbd, code { color: var(--text); }
+  hr { color: var(--line); }
+  .text-muted, .form-text, .color_gray, .owner { color: var(--muted) !important; }
+  .text-dark, .text-body { color: var(--text) !important; }
+  .text-danger, .attention { color: var(--error) !important; }
+  .text-success { color: var(--ok) !important; }
+  .tblcomment { color: var(--link); }
+  .disabled, .disabled a:is(:link, :active, :visited, :hover) { color: var(--soft); }
+  .separator, .navigation_separator { color: var(--soft); text-shadow: none; }
+  label { color: var(--text); }
+  #serverstatus :is(h3, .h3) { color: var(--strong); }
+  .bg-light, .bg-white { background: var(--panel) !important; }
+  .bg-body { background: var(--page) !important; }
+  .border, .border-top, .border-bottom, .border-start, .border-end { border-color: var(--line) !important; }
+
+  /* ---------- Panel izquierdo ---------- */
+  #pma_navigation { background: var(--ink); color: var(--soft); }
+  #pma_navigation_tree { color: var(--soft); }
+  #pma_navigation_tree a { color: var(--text); }
+  #pma_navigation_tree a:hover { color: var(--strong); text-decoration: none; }
+  #pma_navigation_tree li:is(.activePointer, .selected) { color: var(--strong); background-color: var(--page); }
+  #pma_navigation_tree li.selected > a { color: var(--here); }
+  #pma_navigation_tree div.block :is(i, b), #pma_navigation_tree .list_container, li.fast_filter { border-color: var(--line); }
+  li.fast_filter .searchClauseClear { color: var(--error); }
+  #pma_navigation_resizer { background-color: var(--ink); }
+  #pma_navigation_resizer:hover { background-color: var(--here); }
+  #pma_navigation_collapser { background: var(--ink); color: var(--strong); border-color: var(--ink); text-shadow: none; }
+  .pma_quick_warp .drop_button { background: var(--control); border-color: var(--control); border-radius: var(--r-control); color: var(--text); }
+  .pma_quick_warp .drop_list:hover .drop_button { background: var(--ink); color: var(--strong); }
+  .pma_quick_warp .drop_list ul { background: var(--ink); border-color: var(--line); box-shadow: none; }
+  .pma_quick_warp .drop_list li:hover { background: var(--control); }
+
+  /* ---------- Ruta, pestañas y menús ---------- */
+  .breadcrumb-navbar { background-color: var(--ink); text-shadow: none; }
+  .breadcrumb-navbar :is(.breadcrumb-item, .breadcrumb-item a) { color: var(--strong); }
+  .breadcrumb-navbar .breadcrumb-comment { color: var(--muted); }
+  .breadcrumb-item + .breadcrumb-item::before { color: var(--here); }
+  #floating_menubar { background: var(--ink); }
+  .navbar.bg-light { background: var(--ink) !important; }
+  .navbar-nav .nav-item { background: transparent; border: 0; }
+  .navbar-nav .nav-item .nav-link { color: var(--soft); }
+  .navbar-nav .nav-item:hover { background: var(--control); }
+  .navbar-nav .nav-item:hover .nav-link { color: var(--strong); }
+  .navbar-nav .nav-item.active { background: var(--page); }
+  .navbar-nav .nav-item.active .nav-link { color: var(--strong); }
+  .nav-pills .nav-link, .nav-tabs .nav-link { background: var(--control); border-color: var(--control); border-radius: var(--r-control); color: var(--text); }
+  .nav-pills .nav-link:hover, .nav-tabs .nav-link:is(:hover, :focus) { background: var(--line); border-color: var(--line); border-radius: var(--r-control); color: var(--strong); }
+  .nav-pills :is(.nav-link.active, .show > .nav-link) { background: var(--action); border-color: var(--action); border-radius: var(--r-control); color: var(--on-color); }
+  .nav-tabs { border-color: var(--line); }
+  .nav-tabs :is(.nav-link.active, .nav-item.show .nav-link) { background: var(--panel); border-color: var(--here) var(--line) var(--panel); color: var(--strong); }
+  .dropdown-menu { background: var(--ink); border-color: var(--line); color: var(--text); }
+  .dropdown-item { color: var(--text); }
+  .dropdown-item:is(:hover, :focus, .active) { background: var(--control); color: var(--strong); }
+  .dropdown-divider { border-color: var(--line); }
+
+  /* ---------- Botones ---------- */
+  .btn, :is(input[type="submit"], input[type="button"], input[type="reset"]) { border-radius: var(--r-control); box-shadow: none; text-shadow: none; background-image: none; }
+  .btn-primary, input[type="submit"] { background: var(--action); border: 1px solid var(--action); color: var(--on-color); }
+  .btn-primary:is(:hover, :focus), input[type="submit"]:hover { background: var(--action-hover); border-color: var(--action-hover); color: var(--on-color); }
+  :is(.btn-secondary, .btn-light, .btn-outline-secondary, .btn-outline-primary), :is(input[type="button"], input[type="reset"]) { background: var(--control); border: 1px solid var(--line); color: var(--strong); }
+  :is(.btn-secondary, .btn-light, .btn-outline-secondary, .btn-outline-primary):is(:hover, :focus, .active), :is(input[type="button"], input[type="reset"]):hover { background: var(--line); border-color: var(--soft); color: var(--strong); }
+  .btn-link { color: var(--link); }
+  .btn-link:hover { color: var(--strong); }
+  .btn-close { filter: invert(var(--invert)); }
+  :is(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid var(--here); outline-offset: 1px; }
+
+  /* ---------- Formularios ---------- */
+  :is(input:not([type]), input[type="text"], input[type="password"], input[type="number"], input[type="date"], input[type="datetime-local"], input[type="search"], input[type="email"], input[type="url"], input[type="file"], textarea, select, .form-control, .form-select) {
+    background-color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: var(--r-control);
+    box-shadow: none;
+    color: var(--strong);
+  }
+  select, select[multiple] { background-image: none; }
+  .form-select:not([multiple]) { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%237f869c' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e"); }
+  :is(input, textarea, select):focus { border-color: var(--here); }
+  ::placeholder { color: var(--soft); opacity: 1; }
+  :is(input, select, textarea, button):disabled { opacity: .6; }
+  .form-check-input { background-color: var(--ink); border-color: var(--soft); }
+  .form-check-input:checked { background-color: var(--action-hover); border-color: var(--action-hover); }
+  .input-group-text { background: var(--control); border-color: var(--line); color: var(--text); }
+  :is(input, select).invalid_value, .invalid_value { background: var(--error-bg); }
+  .pma-fieldset, .pma-fieldset .pma-fieldset { background: var(--panel); border: 0; border-radius: var(--r-control); box-shadow: none; text-shadow: none; }
+  .pma-fieldset legend { background: transparent; border: 0; box-shadow: none; color: var(--strong); }
+  .pma-fieldset.tblFooters, .tblFooters, .tblHeaders, div.tools { background: var(--ink); color: var(--text); }
+  :is(.tblFooters, .tblHeaders, div.tools) a:is(:link, :visited, :active) { color: var(--link) !important; }
+  :is(.tblFooters, .tblHeaders, div.tools) a:hover { color: var(--strong) !important; }
+  .config-form fieldset p, .config-form .custom, .config-form span.checkbox.custom { background: var(--page); border-color: var(--line); }
+  .config-form fieldset :is(th, td) { border-color: var(--line); }
+  .config-form fieldset th :is(small, .small) { color: var(--muted); }
+  .config-form :is(input, select, textarea):focus { background-color: var(--ink); border-color: var(--here); }
+  .config-form fieldset :is(.errors, .inline_errors), .config-form :is(.field-comment-warning, .disabled-notice) { background: transparent; color: var(--error); }
+  .config-form .field-comment-mark { color: var(--link); }
+  fieldset .group-header th { background: var(--ink); }
+  fieldset .disabled-field :is(th, td, small, .small) { background-color: var(--page); color: var(--muted); }
+
+  /* ---------- Tablas ---------- */
+  .table {
+    --bs-table-bg: var(--panel);
+    --bs-table-color: var(--text);
+    --bs-table-striped-bg: transparent;
+    --bs-table-striped-color: var(--text);
+    --bs-table-active-bg: var(--row-marked);
+    --bs-table-active-color: var(--strong);
+    --bs-table-hover-bg: var(--row-hover);
+    --bs-table-hover-color: var(--strong);
+    color: var(--text);
+    border-color: var(--page);
+  }
+  .table :is(th, td) { text-shadow: none; }
+  .table th, .table-striped > tbody > tr:nth-of-type(even) > th { color: var(--strong); }
+  .table > :not(caption) > * > * { border-bottom: 1px solid var(--page); }
+  .table > thead > tr > th, .table > tfoot > tr > * { background: var(--ink); border-right: 1px solid var(--panel); color: var(--strong); box-shadow: none; }
+  .table > *, .table > * > * { border-color: var(--page); }
+  div#page_content div#tableslistcontainer table.data { border-top: 0; }
+  .table > :not(:first-child) { border-top: 1px solid var(--page); }
+  .selectallarrow { filter: invert(calc(var(--invert) * .7)); }
+  .table caption { background: var(--ink); color: var(--strong); }
+  .table-hover > tbody > tr:hover { background: var(--row-hover); }
+  .table tr.marked > * { --bs-table-accent-bg: var(--row-marked); background-color: var(--row-marked); color: var(--strong); }
+  .table-danger { --bs-table-bg: var(--error-bg); --bs-table-color: var(--strong); }
+  .table-warning { --bs-table-bg: var(--notice-bg); --bs-table-color: var(--strong); }
+  .table-success { --bs-table-bg: var(--ok-bg); --bs-table-color: var(--strong); }
+  td.null { color: var(--muted) !important; font-style: italic; }
+  .condition { border-color: var(--here) !important; }
+  .before-condition { border-right-color: var(--here); }
+  .navigation { background: var(--ink); color: var(--text); }
+  .navigation .btn-link { color: var(--link); }
+  .navigation :is(.btn-link, input[type="submit"]):hover { background: var(--control); color: var(--strong); }
+  .colborder_active { border-color: var(--here); }
+  .coldrop:hover, .coldrop-hover { background-color: var(--line); }
+  .cList { background: var(--ink); border-color: var(--line); box-shadow: none; }
+  .cList .lDiv div:hover, .showAllColBtn:hover { background: var(--control); }
+  .cEdit :is(input[type="text"], .edit_area) { background-color: var(--ink); color: var(--strong); }
+  .cEdit .goto_link { background: var(--control); color: var(--text); }
+  .cEdit .cell_edit_hint { color: var(--muted); }
+
+  /* ---------- Tarjetas, paginación y listas ---------- */
+  .card, #maincontainer .card { background: var(--panel); border: 0; border-radius: var(--r-control); box-shadow: none; text-shadow: none; color: var(--text); }
+  .card-header, #maincontainer .card-header { background: var(--ink); border: 0; border-radius: var(--r-control); box-shadow: none; text-shadow: none; color: var(--strong); }
+  .card-footer { background: var(--ink); border: 0; box-shadow: none; text-shadow: none; color: var(--text); }
+  .list-group-item { background: transparent; color: var(--text); border-color: var(--line); }
+  .page-link { background: var(--control); border-color: var(--page); color: var(--link); }
+  .page-link:hover { background: var(--line); color: var(--strong); }
+  .page-item.active .page-link { background: var(--action); border-color: var(--action); color: var(--on-color); }
+  .accordion-item, .accordion-button, .accordion-button:not(.collapsed) { background: var(--panel); border-color: var(--line); color: var(--strong); }
+  .progress { background: var(--ink); }
+
+  /* ---------- Avisos ---------- */
+  .alert { box-shadow: none; border-radius: var(--r-control); border-width: 0 0 0 4px; }
+  .alert a { color: var(--link); }
+  .alert-primary, .alert-info, .alert-secondary { background-color: var(--info-bg); border-color: var(--action-hover); color: var(--strong); }
+  .alert-success { background-color: var(--ok-bg); border-color: var(--ok); color: var(--strong); }
+  .alert-warning { background-color: var(--notice-bg); border-color: var(--here); color: var(--strong); }
+  .alert-danger, .error, .confirmation { background: var(--error-bg); border-color: var(--error) !important; color: var(--strong); }
+  .ajax_notification { background-color: var(--notice-bg); border-color: var(--here); box-shadow: 0 8px 28px oklch(0 0 0 / var(--shade)); color: var(--strong); }
+  .result_query div.sqlOuter, #PMA_slidingMessage code.sql, div.sqlvalidate { background: var(--ink); }
+  #selflink { border-color: var(--line); }
+
+  /* ---------- Ventanas y sugerencias ---------- */
+  .modal-content, .ui-dialog, .ui-widget-content, .popupContent, div.container.modal_form, #full_name_layer, .dependencies_box { background: var(--panel); border-color: var(--line); color: var(--text); }
+  .modal-header, .ui-dialog .ui-widget-header { background: var(--ink); border-color: var(--ink); color: var(--strong); }
+  .modal-footer { border-color: var(--line); }
+  .ui-dialog .pma-fieldset legend a { color: var(--link); }
+  .ui-menu, .ui-autocomplete, .ui-datepicker { background: var(--ink); border-color: var(--line); color: var(--text); }
+  :is(.ui-menu, .ui-datepicker) :is(.ui-state-active, .ui-state-hover) { background: var(--action); border-color: var(--action); color: var(--on-color); }
+  .ui-datepicker .ui-widget-header { background: var(--panel); border: 0; color: var(--strong); }
+  .ui-datepicker .ui-widget-header .ui-icon { filter: invert(var(--invert)); }
+  .ui-datepicker .ui-state-default { background: var(--control); border-color: var(--control); color: var(--text); }
+  #body_browse_foreigners { background: var(--page); }
+  #move_columns_dialog li { background: var(--control); border-color: var(--line); color: var(--text); }
+
+  /* ---------- Editor SQL ---------- */
+  .CodeMirror { background: var(--ink); color: var(--strong); border: 1px solid var(--line); }
+  .CodeMirror-gutters { background: var(--panel); border-color: var(--line); }
+  .CodeMirror-linenumber { color: var(--muted); }
+  .CodeMirror-cursor { border-color: var(--here); }
+  .CodeMirror-selected, .CodeMirror-focused .CodeMirror-selected { background: color-mix(in oklab, var(--ink), var(--link) 28%); }
+  .CodeMirror-hints { background: var(--ink); border-color: var(--line); }
+  .CodeMirror-hint { color: var(--text); }
+  li.CodeMirror-hint-active { background: var(--action); color: var(--on-color); }
+  .autocomplete-column-hint { color: var(--muted); }
+  .cm-sql-doc { border-color: var(--soft); }
+  span:is(.cm-keyword, .cm-statement-verb) { color: var(--sql-keyword); }
+  span:is(.cm-variable, .cm-mysql-word) { color: var(--strong); }
+  span.cm-comment { color: var(--sql-comment); }
+  span:is(.cm-mysql-string, .cm-string) { color: var(--sql-string); }
+  span:is(.cm-operator, .cm-separator) { color: var(--sql-operator); }
+  span.cm-builtin { color: var(--sql-builtin); }
+  span.cm-variable-2 { color: var(--sql-variable); }
+  span.cm-variable-3 { color: var(--sql-type); }
+  span:is(.cm-number, .cm-atom) { color: var(--sql-number); }
+
+  /* ---------- Consola ---------- */
+  #pma_console .toolbar { background: var(--ink); border-color: var(--line); color: var(--text); }
+  #pma_console :is(.toolbar .button, .switch_button, .message span.action):hover, #pma_console .toolbar .button.active { background: var(--control); color: var(--strong); }
+  #pma_console .content, #pma_console .message .text { background: var(--panel); border-color: var(--line); color: var(--text); }
+  #pma_console .message { border-color: var(--control); }
+  #pma_console .message .action_content { background: var(--ink); border-color: var(--line); }
+  #pma_console .card { background: var(--panel); border-left: 1px solid var(--line); }
+  #pma_console .CodeMirror { border: 0; }
+
+  /* ---------- Importar arrastrando y botones de sistema ---------- */
+  .pma_sql_import_status, .pma_drop_result { background: var(--panel); border-color: var(--line); box-shadow: none; }
+  :is(.pma_sql_import_status, .pma_drop_result) :is(h2, .h2) { background: var(--ink); box-shadow: none; text-shadow: none; color: var(--strong); }
+  .pma_sql_import_status div li { background: var(--panel); border-color: var(--line); color: var(--text); }
+  div.upload_progress_bar_outer { border-color: var(--line); color: var(--text); }
+  div.upload_progress_bar_inner { background-color: var(--action); color: var(--on-color); }
+
+  /* ---------- Diseñador ---------- */
+  #canvas, #osn_tab { background-color: var(--ink); }
+  .side-menu, #name-panel, .designer_header, #layer_menu { background: var(--control); border-color: var(--line); color: var(--strong); }
+  .designer_tab { border-color: var(--line); }
+  [class*="tab_field"] { color: var(--strong); }
+  .designer_header :is(a, span), .side-menu a { border-color: transparent; }
+  [class*="tab_field"]:hover { background-color: var(--row-hover); color: var(--strong); }
+  #designer_hint { background-color: var(--ok-bg); border-color: var(--ok); color: var(--strong); }
+  .toggle_container .block, .history_table { background-color: var(--panel); color: var(--text); }
+
+  /* ---------- Gráficos: phpMyAdmin los dibuja sobre fondo claro ---------- */
+  .jqplot-target { background: #f4f4f2; color: #222; }
+  .jqplot-target table { color: #222; }
+  table#chartGrid div.monitorChart { background: #f4f4f2; }
+  div#chartVariableSettings { background: var(--panel); border-color: var(--line); }
+
+  /* ========== Forma y ritmo ========== */
+
+  /* Íconos: heredan el color del texto; en las filas se apagan para dejar hablar a los datos */
+  .icon { flex: none; }
+  .table td .icon { opacity: .75; }
+  .table tr:hover td .icon, a:hover .icon { opacity: 1; }
+  :is(.ic_s_success, .ic_s_okay) { color: var(--ok); }
+  :is(.ic_s_notice, .ic_s_attention, .ic_s_really, .ic_b_favorite, .ic_b_primary) { color: var(--here); }
+  .ic_s_error { color: var(--error); }
+
+  /* Lo que borra datos se distingue antes de hacer clic */
+  a:has(> :is(.ic_b_drop, .ic_b_deltbl, .ic_b_empty, .ic_db_drop, .ic_b_usrdrop)),
+  a:has(> .text-nowrap > :is(.ic_b_drop, .ic_b_deltbl, .ic_b_empty, .ic_db_drop, .ic_b_usrdrop)),
+  button:has(> .text-nowrap > :is(.ic_b_drop, .ic_b_deltbl, .ic_b_empty, .ic_db_drop, .ic_b_usrdrop)) { color: var(--error); }
+
+  /* Navegación: sin líneas de árbol; la sangría ya muestra la jerarquía */
+  #pma_navigation_tree div.block :is(i, b), #pma_navigation_tree .list_container, li.fast_filter { border-color: transparent; }
+  #pma_navigation_tree .block .icon { color: var(--soft); }
+  #pma_navigation_tree li:is(.activePointer, .selected) { border-radius: var(--r-control); }
+  #pma_navigation_tree li.activePointer:not(.selected) { background: color-mix(in oklab, var(--ink), var(--link) 9%); }
+  #pma_navigation_tree li.selected { background: color-mix(in oklab, var(--ink), var(--here) 13%); }
+  #pma_navigation_tree li.selected > a { font-weight: 600; }
+  #navipanellinks { display: flex; justify-content: center; gap: .6rem; }
+  #navipanellinks a { color: var(--soft); }
+  #navipanellinks a:hover { color: var(--strong); }
+
+  /* Pestañas: la activa se une a la hoja y lleva la marca de «estás aquí» */
+  .navbar-nav { font-weight: 500; }
+  .navbar-nav .nav-item .nav-link { padding: .6rem .8rem; }
+  .navbar-nav .nav-item { border-radius: var(--r-control) var(--r-control) 0 0; }
+  .navbar-nav .nav-item.active { box-shadow: inset 0 3px var(--here); }
+  .navbar-nav .nav-item.active .icon { color: var(--here); }
+  .nav-pills .nav-link { padding: .35rem .85rem; font-weight: 500; }
+
+  /* Paneles: el título va dentro, no montado sobre el borde */
+  .pma-fieldset, .pma-fieldset .pma-fieldset, .card, #maincontainer .card { border-radius: var(--r-panel); }
+  .pma-fieldset .pma-fieldset { background: color-mix(in oklab, var(--panel), var(--page) 55%); }
+  .pma-fieldset legend { float: left; width: 100%; padding: .25rem 0 .6rem; font-size: 1.05rem; font-weight: 600; }
+  .pma-fieldset legend + * { clear: both; }
+  .card { margin-top: 1rem; }
+  .card-header, #maincontainer .card-header { position: static; width: auto; margin: 0; padding: .85rem 1rem .4rem; background: transparent; font-size: 1.05rem; font-weight: 600; }
+  .card > .card-header + .card-body, #maincontainer .card > .card-header + .card-body { padding: .5rem 1rem 1rem; }
+  .card-footer, .pma-fieldset.tblFooters { background: transparent; border-top: 1px solid var(--control); border-radius: 0 0 var(--r-panel) var(--r-panel); padding: .75rem 1rem; }
+
+  /* Tablas: filas separadas por aire y una línea tenue */
+  .table { border-radius: var(--r-panel); }
+  .table > :not(caption) > * > * { padding: .3rem .45rem; border-bottom-color: color-mix(in oklab, var(--panel), var(--control) 60%); }
+  .table > thead > tr > th { background: var(--panel); border-right: 0; border-bottom: 1px solid var(--line); font-weight: 600; }
+  .table > thead > tr:first-child > :first-child { border-top-left-radius: var(--r-panel); }
+  .table > thead > tr:first-child > :last-child { border-top-right-radius: var(--r-panel); }
+  .table > tfoot > tr > * { background: var(--panel); border-right: 0; }
+  .table td { font-variant-numeric: tabular-nums; }
+  .table:not(.insertRowTable) > tbody > tr:has(> td > input[type="checkbox"]:checked) > * { --bs-table-accent-bg: var(--row-marked); background-color: var(--row-marked); color: var(--strong); }
+  .table:not(.insertRowTable) > tbody > tr:has(> td > input[type="checkbox"]:checked) > :first-child { box-shadow: inset 3px 0 var(--here), inset 0 0 0 9999px var(--row-marked); }
+  .insertRowTable > tbody > tr:has(:focus-visible) > * { --bs-table-accent-bg: var(--row-hover); }
+  .navigation { border-radius: var(--r-panel); background: var(--panel); }
+
+  /* Controles */
+  .btn, :is(input[type="submit"], input[type="button"], input[type="reset"]) { font-weight: 500; }
+  :is(.btn, input[type="submit"], input[type="button"]):hover { transition: background-color .12s; }
+  :is(.btn, input[type="submit"]):active { translate: 0 1px; }
+  .btn-group > .btn:not(:first-child) { border-start-start-radius: 0; border-end-start-radius: 0; }
+  .btn-group > .btn:not(:last-child) { border-start-end-radius: 0; border-end-end-radius: 0; }
+  /* phpMyAdmin anima «all»: sin esto los campos pasan de blanco a oscuro al cargar */
+  :is(input, select) { transition: none; }
+  .ui-widget, .ui-widget :is(input, select, textarea, button) { font-family: var(--sans); font-size: .875rem; }
+  .ui-widget-overlay { background: oklch(0 0 0 / .6); opacity: 1; }
+  .designer_tab, .designer_tab > thead > tr:first-child > :is(:first-child, :last-child) { border-radius: 0; }
+  .table_results > thead > tr > td:last-child:not(:has(a, img, input)) { background: transparent; border-color: transparent; }
+  .alert :is(h1, .h1) { border: 0; }
+  .ui-datepicker-trigger { filter: grayscale(1) invert(var(--invert)) brightness(1.2); }
+  .insertRowTable textarea { field-sizing: content; min-width: 22rem; max-width: 60rem; min-height: 2.2rem; max-height: 24rem; }
+
+  /* SQL: el protagonista, con letra de código y espacio */
+  .CodeMirror, #pma_console, .sqlOuter, pre { font-family: var(--mono); font-size: .875rem; }
+  .CodeMirror { border-radius: var(--r-panel); line-height: 1.6; }
+  .CodeMirror-focused { border-color: var(--link); }
+  .result_query { border-radius: var(--r-panel); overflow: clip; }
+  .result_query :is(.alert, div.tools) { border-radius: 0; }
+
+  /* Avisos y ventanas */
+  .alert { padding: .7rem 1rem; border-radius: var(--r-control); }
+  .modal-content, .ui-dialog, .dropdown-menu, .ajax_notification { border-radius: var(--r-panel); }
+  .modal-content, .ui-dialog { border: 0; box-shadow: 0 24px 64px oklch(0 0 0 / var(--shade)); }
+  .modal-header { background: transparent; border: 0; }
+  .modal-footer { border-color: var(--control); gap: .4rem; }
+  .dropdown-menu { padding: .3rem; box-shadow: 0 12px 32px oklch(0 0 0 / var(--shade)); }
+  .dropdown-menu .nav-item, .dropdown-item { border-radius: var(--r-control); }
+  .ajax_notification { opacity: 1; transition: translate .18s ease-out, opacity .18s; }
+  @starting-style { .ajax_notification { opacity: 0; translate: 0 -8px; } }
+
+  /* ========== Color del servidor ==========
+     Lo elige la persona en el panel de la extensión: evita borrar datos donde no era. */
+  &[data-flatpma-server="red"] { --server: oklch(.5 .19 25); }
+  &[data-flatpma-server="amber"] { --server: oklch(.52 .115 70); }
+  &[data-flatpma-server="green"] { --server: oklch(.48 .12 150); }
+  &[data-flatpma-server="blue"] { --server: oklch(.5 .14 245); }
+  &[data-flatpma-server="purple"] { --server: oklch(.48 .17 310); }
+  &[data-flatpma-server] {
+    /* Franja de lado a lado: también se ve si phpMyAdmin oculta la ruta */
+    &::before { content: ""; position: fixed; inset: 0 0 auto; height: 4px; z-index: 10000; background: var(--server); pointer-events: none; }
+    #server-breadcrumb, .breadcrumb-navbar { background: var(--server); }
+    .breadcrumb-navbar :is(.breadcrumb-item, .breadcrumb-item a, .breadcrumb-comment), .breadcrumb-item + .breadcrumb-item::before, #pma_navigation_collapser, #page_settings_icon, #goto_pagetop, #lock_page_icon { color: var(--on-color); }
+    #pma_navigation_collapser { background: var(--server); border-color: var(--server); }
+    .breadcrumb-navbar::before { content: var(--server-name, none); margin-right: .7rem; padding: 0 .55rem; border-radius: 4px; background: var(--on-color); color: var(--server); font-weight: 600; }
+    body:has(input[name="pma_username"])::before { content: var(--server-name, none); position: sticky; top: 0; display: block; margin-top: -10px; margin-bottom: 1rem; padding: .4rem 1rem; background: var(--server); color: var(--on-color); font-weight: 600; text-align: center; }
+  }
+
+  @media (prefers-contrast: more) { --line: var(--muted); --muted: var(--text); --soft: var(--text); }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: 0s !important; animation-duration: 0s !important; } }
+}
+}

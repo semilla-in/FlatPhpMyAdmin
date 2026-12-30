@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>FlatPhpMyAdmin</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>FlatPhpMyAdmin</h1>
+    <label class="interruptor">
+      <input type="checkbox" role="switch" id="encendido">
+      <span>Estilo encendido</span>
+    </label>
+  </header>
+
+  <fieldset id="temas">
+    <legend>Tema</legend>
+    <label><input type="radio" name="tema" value="auto"><span>Automático</span></label>
+    <label><input type="radio" name="tema" value="light"><span>Claro</span></label>
+    <label><input type="radio" name="tema" value="dark"><span>Oscuro</span></label>
+  </fieldset>
+
+  <section id="ajeno" hidden>
+    <p>Abre aquí tu phpMyAdmin para activar el estilo en ese sitio.</p>
+  </section>
+
+  <section id="sin-permiso" hidden>
+    <p>Esta página es phpMyAdmin, pero el estilo aún no tiene permiso para verse en <strong class="sitio"></strong>.</p>
+    <button id="permitir" class="principal">Activar en este sitio</button>
+  </section>
+
+  <section id="servidor" hidden>
+    <label class="campo" for="nombre">Nombre de este servidor</label>
+    <input type="text" id="nombre" maxlength="40" placeholder="Producción" autocomplete="off">
+    <fieldset id="colores">
+      <legend>Color de la barra superior</legend>
+      <label title="Sin color"><input type="radio" name="color" value=""><span>Sin color</span></label>
+      <label title="Rojo"><input type="radio" name="color" value="red"><span>Rojo</span></label>
+      <label title="Ámbar"><input type="radio" name="color" value="amber"><span>Ámbar</span></label>
+      <label title="Verde"><input type="radio" name="color" value="green"><span>Verde</span></label>
+      <label title="Azul"><input type="radio" name="color" value="blue"><span>Azul</span></label>
+      <label title="Morado"><input type="radio" name="color" value="purple"><span>Morado</span></label>
+    </fieldset>
+    <p id="pista" hidden>Elige un color para que el nombre se vea en phpMyAdmin.</p>
+    <button id="retirar">Quitar permiso de <span class="sitio"></span></button>
+  </section>
+</body>
+</html>

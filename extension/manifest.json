@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "FlatPhpMyAdmin",
+  "version": "1.0.0",
+  "author": "semilla.in",
+  "description": "Extensión para darle un diseño plano y moderno a phpMyAdmin.",
+  "homepage_url": "https://github.com/semilla-in/FlatPhpMyAdmin",
+  "minimum_chrome_version": "123",
+  "icons": {
+    "16": "img/icon_16.png",
+    "32": "img/icon_32.png",
+    "48": "img/icon_48.png",
+    "64": "img/icon_64.png",
+    "128": "img/icon_128.png"
+  },
+  "permissions": ["activeTab", "scripting", "storage"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "FlatPhpMyAdmin"
+  }
+}
