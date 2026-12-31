@@ -8,6 +8,20 @@
   <b>Un phpMyAdmin plano y moderno, que te muestra en qué servidor estás.</b>
 </p>
 
+<p align="center">
+  <a href="https://github.com/semilla-in/FlatPhpMyAdmin/releases/latest"><b>Versión 1.0.0</b></a> · 29 de diciembre de 2026
+</p>
+
+<p align="center">
+  <a href="https://github.com/topics/addon"><code>addon</code></a>
+  <a href="https://github.com/topics/browser-extension"><code>browser-extension</code></a>
+  <a href="https://github.com/topics/chrome-addon"><code>chrome-addon</code></a>
+  <a href="https://github.com/topics/edge-addon"><code>edge-addon</code></a>
+  <a href="https://github.com/topics/firefox-addon"><code>firefox-addon</code></a>
+  <a href="https://github.com/topics/php"><code>php</code></a>
+  <a href="https://github.com/topics/phpmyadmin"><code>phpmyadmin</code></a>
+</p>
+
 FlatPhpMyAdmin es una extensión para Chrome, Edge y Firefox. Rediseña phpMyAdmin con un tema claro y uno oscuro, y le pone un nombre y un color a cada servidor para que no confundas producción con pruebas.
 
 <p align="center">
