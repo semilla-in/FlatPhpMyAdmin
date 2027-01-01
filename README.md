@@ -103,6 +103,43 @@ La extensión no envía datos a ningún lugar. Tus preferencias se guardan solo 
 | `scripting` | Cargar los estilos en los sitios autorizados |
 | `storage` | Recordar el tema, y los nombres y colores de tus servidores |
 
+## Preguntas frecuentes
+
+<details>
+<summary><b>¿Puedo volver al phpMyAdmin original?</b></summary>
+
+Sí. Un interruptor lo devuelve al instante. La extensión solo cambia cómo se ve en tu navegador, y solo en los sitios donde la actives.
+
+</details>
+
+<details>
+<summary><b>¿Se queda instalada en Firefox?</b></summary>
+
+Todavía no. Firefox la quita al cerrarse, porque la versión firmada por Mozilla aún no está disponible. En Chrome y Edge sí permanece.
+
+</details>
+
+<details>
+<summary><b>¿Con qué versiones funciona?</b></summary>
+
+Requiere Chrome o Edge 123, o Firefox 128, o posteriores. Se ha probado con phpMyAdmin 5.2.1 y su tema predeterminado; con otras versiones o temas puede verse distinto.
+
+</details>
+
+<details>
+<summary><b>¿Cómo la actualizo sin perder mis preferencias?</b></summary>
+
+En Chrome y Edge, reemplaza el contenido de la carpeta por el nuevo y pulsa recargar en la página de extensiones. Tus preferencias se conservan.
+
+</details>
+
+<details>
+<summary><b>¿Qué pasa con mis datos?</b></summary>
+
+La extensión no los envía a ningún lugar. Tus preferencias se guardan solo en tu navegador.
+
+</details>
+
 ## Desarrollo
 
 El código está en `extension/` y no necesita compilarse: Chrome y Edge pueden cargar esa carpeta directamente.
